@@ -152,8 +152,7 @@ class NomiException extends RuntimeException
     public static function messageLengthLimitExceeded(): self
     {
         return new self(
-            'The provided `messageText` is too long. Maximum message length is 400 for free accounts and 600 for users
-            with a subscription.',
+            'The provided `messageText` is too long. Maximum message length is 400 for free accounts and 800 for users with a subscription.',
             HttpStatus::PAYLOAD_TOO_LARGE,
         );
     }

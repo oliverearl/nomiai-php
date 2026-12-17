@@ -27,6 +27,8 @@ class NomiAI
      */
     private ClientInterface $client;
 
+    private readonly string $apiPathPrefix;
+
     /**
      * The default endpoint to use for the library.
      */
@@ -55,8 +57,11 @@ class NomiAI
             throw new InvalidArgumentException('NomiAI token is required.');
         }
 
+        // Relative paths preserve the default client's versioned base URI.
+        // Injected clients continue to receive API paths with a leading slash.
+        $this->apiPathPrefix = $client === null ? '' : '/';
         $this->client = $client ?? new Client([
-            'base_uri' => $this->endpoint . '/' . $this->apiVersion . '/',
+            'base_uri' => rtrim($this->endpoint, '/') . '/' . $this->apiVersion . '/',
             RequestOptions::HTTP_ERRORS => false,
             RequestOptions::HEADERS => [
                 'Authorization' => $this->token,

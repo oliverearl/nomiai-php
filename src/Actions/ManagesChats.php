@@ -39,7 +39,7 @@ trait ManagesChats
     {
         $this->validateMessageLength($message, self::MAX_MESSAGE_LENGTH);
 
-        $response = $this->post("/nomis/{$id}/chat", ['messageText' => $message]);
+        $response = $this->post($this->apiPath("nomis/{$id}/chat"), ['messageText' => $message]);
 
         return MessageSet::make($response);
     }

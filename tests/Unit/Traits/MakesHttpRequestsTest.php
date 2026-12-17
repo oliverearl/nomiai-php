@@ -58,16 +58,29 @@ describe('HTTP request trait', function (): void {
         $api->getNomis();
     })->throws(NomiException::class, 'UUID format');
 
-    it('handles 429 rate limit errors', function (): void {
+    it('handles 429 rate limit errors', function (string $errorType): void {
         $api = $this->dummy(
             uri: '/nomis',
             method: HttpMethod::GET,
             status: HttpStatus::TOO_MANY_REQUESTS,
-            body: ['error' => ['type' => 'RateLimitExceeded']],
+            body: ['error' => ['type' => $errorType]],
         );
 
         $api->getNomis();
-    })->throws(NomiException::class, 'too many requests');
+    })->with(['TooManyRequests', 'RateLimitExceeded'])
+        ->throws(NomiException::class, 'too many requests', HttpStatus::TOO_MANY_REQUESTS);
+
+    it('throws the documented error when a Nomi message exceeds the server limit', function (): void {
+        $nomiId = $this->faker->uuid();
+        $api = $this->dummy(
+            uri: "/nomis/{$nomiId}/chat",
+            method: HttpMethod::POST,
+            status: HttpStatus::PAYLOAD_TOO_LARGE,
+            body: ['error' => ['type' => 'MessageLengthLimitExceeded']],
+        );
+
+        $api->sendMessage($nomiId, str_repeat('a', 401));
+    })->throws(NomiException::class, '400 for free accounts and 800 for users with a subscription', HttpStatus::PAYLOAD_TOO_LARGE);
 
     it('handles malformed JSON responses', function (): void {
         $handler = new GuzzleMockHandler();

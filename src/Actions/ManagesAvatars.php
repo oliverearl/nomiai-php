@@ -24,7 +24,7 @@ trait ManagesAvatars
      */
     public function getAvatar(string $id): Avatar
     {
-        $data = $this->rawRequest(HttpMethod::GET, "/nomis/{$id}/avatar");
+        $data = $this->rawRequest(HttpMethod::GET, $this->apiPath("nomis/{$id}/avatar"));
 
         return Avatar::make(['avatar' => $data]);
     }

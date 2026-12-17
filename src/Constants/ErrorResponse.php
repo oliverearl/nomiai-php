@@ -11,6 +11,7 @@ abstract readonly class ErrorResponse
     public const string INVALID_API_KEY = 'InvalidAPIKey';
 
     // Generic types
+    public const string TOO_MANY_REQUESTS = 'TooManyRequests';
     public const string RATE_LIMIT_EXCEEDED = 'RateLimitExceeded';
     public const string INVALID_ROUTE_PARAMS = 'InvalidRouteParams';
     public const string INVALID_CONTENT_TYPE = 'InvalidContentType';

@@ -125,7 +125,7 @@ describe('rooms', function (): void {
         $api->updateRoom($room, $update);
     })->throws(InvalidArgumentException::class);
 
-    it('can delete a room', function (): void {
+    it('can delete a room with an empty response body', function (): void {
         // Assumes the room already exists on the API.
         $room = $this->room();
 
@@ -133,6 +133,7 @@ describe('rooms', function (): void {
             uri: "/rooms/{$room->uuid}",
             method: HttpMethod::DELETE,
             status: HttpStatus::NO_CONTENT,
+            body: '',
         );
 
         $requests = [

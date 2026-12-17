@@ -140,6 +140,11 @@ trait MakesHttpRequests
         return ! $this->isSuccessful($response);
     }
 
+    private function apiPath(string $route): string
+    {
+        return $this->apiPathPrefix . $route;
+    }
+
     /**
      * Handles the provided request error.
      *
@@ -157,14 +162,14 @@ trait MakesHttpRequests
             ErrorResponse::INVALID_API_KEY => throw NomiException::invalidApiKey(),
 
             // General
-            ErrorResponse::RATE_LIMIT_EXCEEDED => throw NomiException::rateLimitExceeded(),
+            ErrorResponse::TOO_MANY_REQUESTS, ErrorResponse::RATE_LIMIT_EXCEEDED => throw NomiException::rateLimitExceeded(),
             ErrorResponse::INVALID_ROUTE_PARAMS => throw NomiException::invalidRouteParams(),
             ErrorResponse::INVALID_CONTENT_TYPE => throw NomiException::invalidContentType(),
 
             // Nomi / Chat:
             ErrorResponse::INVALID_BODY => throw NomiException::invalidBody($error['error']['issues'] ?? []),
             ErrorResponse::LIMIT_EXCEEDED => throw NomiException::limitExceeded(),
-            ErrorResponse::MESSAGE_LENGTH_LIMIT_EXCEEDED => NomiException::messageLengthLimitExceeded(),
+            ErrorResponse::MESSAGE_LENGTH_LIMIT_EXCEEDED => throw NomiException::messageLengthLimitExceeded(),
             ErrorResponse::NOMI_NOT_FOUND => throw NomiException::nomiNotFound(),
             ErrorResponse::NOMI_NOT_READY => throw NomiException::nomiNotReady(),
             ErrorResponse::NOMI_STILL_RESPONDING => throw NomiException::nomiStillResponding(),
@@ -191,7 +196,5 @@ trait MakesHttpRequests
 
             default => throw new NomiException(),
         };
-
-        throw new NomiException();
     }
 }
