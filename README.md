@@ -7,8 +7,8 @@
 This is a lightweight, PHP library for interacting with the Nomi.ai REST API. [Nomi AI](https://www.nomi.ai) is a
 companionship application that uses artificial intelligence.
 
-The only prerequisite is at least PHP 8.3 with the JSON extension. You'll need a HTTP client too, preferably Guzzle. If
-you're using a popular framework, you should be good to go.
+The SDK requires PHP 8.3 or later with the JSON extension and is tested on PHP 8.3 through 8.6.
+You'll also need an HTTP client. If you use Guzzle on PHP 8.6, use version 7.15.5 or a newer release in the 7.x series.
 
 If you're using Laravel, install the [Laravel-specific library](https://github.com/oliverearl/nomiai-php-laravel) 
 instead.
