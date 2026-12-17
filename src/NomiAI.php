@@ -27,6 +27,9 @@ class NomiAI
      */
     private ClientInterface $client;
 
+    /**
+     * Empty for the default client's versioned base URI, or a leading slash for an injected client.
+     */
     private readonly string $apiPathPrefix;
 
     /**
@@ -57,8 +60,6 @@ class NomiAI
             throw new InvalidArgumentException('NomiAI token is required.');
         }
 
-        // Relative paths preserve the default client's versioned base URI.
-        // Injected clients continue to receive API paths with a leading slash.
         $this->apiPathPrefix = $client === null ? '' : '/';
         $this->client = $client ?? new Client([
             'base_uri' => rtrim($this->endpoint, '/') . '/' . $this->apiVersion . '/',

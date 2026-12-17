@@ -140,6 +140,9 @@ trait MakesHttpRequests
         return ! $this->isSuccessful($response);
     }
 
+    /**
+     * Format an API route without a leading slash for the configured HTTP client.
+     */
     private function apiPath(string $route): string
     {
         return $this->apiPathPrefix . $route;
