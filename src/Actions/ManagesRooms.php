@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nomiai\PhpSdk\Actions;
 
 use InvalidArgumentException;
+use Nomiai\PhpSdk\Constants\HttpMethod;
 use Nomiai\PhpSdk\Exceptions\ValidationException;
 use Nomiai\PhpSdk\Requests\RoomRequest;
 use Nomiai\PhpSdk\Resources\Message;
@@ -38,7 +39,7 @@ trait ManagesRooms
      */
     public function getRooms(): array
     {
-        $response = $this->get('/rooms');
+        $response = $this->get($this->apiPath('rooms'));
 
         return array_map(fn(array $n): Room => Room::make($n), $response['rooms']);
     }
@@ -50,7 +51,7 @@ trait ManagesRooms
      */
     public function getRoom(string $id): Room
     {
-        $response = $this->get("/rooms/{$id}");
+        $response = $this->get($this->apiPath("rooms/{$id}"));
 
         return Room::make($response);
     }
@@ -67,7 +68,7 @@ trait ManagesRooms
      */
     public function createRoom(array|RoomRequest $request): Room
     {
-        $response = $this->post('/rooms', $this->validateUpdateData($request));
+        $response = $this->post($this->apiPath('rooms'), $this->validateUpdateData($request));
 
         return Room::make($response);
     }
@@ -98,7 +99,7 @@ trait ManagesRooms
      */
     public function updateRoomById(string $id, array|RoomRequest $update): Room
     {
-        $response = $this->put("/rooms/{$id}", $this->validateUpdateData($update));
+        $response = $this->put($this->apiPath("rooms/{$id}"), $this->validateUpdateData($update));
 
         return Room::make($response);
     }
@@ -120,7 +121,7 @@ trait ManagesRooms
      */
     public function deleteRoomById(string $id): true
     {
-        $this->delete("/rooms/{$id}");
+        $this->rawRequest(HttpMethod::DELETE, $this->apiPath("rooms/{$id}"));
 
         return true;
     }
@@ -151,7 +152,7 @@ trait ManagesRooms
             throw ValidationException::roomMessageTooLong($length, self::MAX_ROOM_MESSAGE_LENGTH);
         }
 
-        $response = $this->post("/rooms/{$id}/chat", ['messageText' => $message]);
+        $response = $this->post($this->apiPath("rooms/{$id}/chat"), ['messageText' => $message]);
 
         return Message::make($response['sentMessage']);
     }
@@ -184,7 +185,7 @@ trait ManagesRooms
      */
     public function requestNomiByIdToMessageRoomById(string $roomId, string $nomiId): Message
     {
-        $response = $this->post("/rooms/{$roomId}/chat/request", ['nomiUuid' => $nomiId]);
+        $response = $this->post($this->apiPath("rooms/{$roomId}/chat/request"), ['nomiUuid' => $nomiId]);
 
         return Message::make($response['replyMessage']);
     }
